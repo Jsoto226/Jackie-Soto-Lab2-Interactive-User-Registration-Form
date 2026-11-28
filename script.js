@@ -1,8 +1,9 @@
 // Validating input using API to password match the function
 function validateField(inputElement) {
     let errorMessage = "";
-    const errorspan = document.getElementById(`${inputElement.id}Error`);
+    const errorSpan = document.getElementById(`${inputElement.id}Error`);
     formStatus.textContent = ""; // Clearing prior submissions messages
+    
 
     // Confirming passwords to match one another
     if (inputElement === confirmPasswordInput) {
@@ -19,7 +20,47 @@ function validateField(inputElement) {
 
         } else if (inputElement.validity.typeMismatch) {
             errorMessage = "Please enter a valid email address."; 
-        } else if (inputElement.validity.patternMismatch) ()
+        } else if (inputElement.validity.patternMismatch) {
+            errorMessage =
+            "Password must be at least 8 characters long, including an uppercase letter, a lowercase letter, and a number.";
 
-    errorspan.textContent = errorMessage;
+        }
+    }
+
+// Adding error message  for missing capitalized characters
+if (errorMessage) {
+    errorMessage = errorMessage.charAt(0).toUpperCase() + errorMessage.slice(1);
 }
+
+// Adding custom error text to correspond above line if there is an error text
+if (errorSpan) {
+    errorSpan.textContent = errorMessage;
+}
+
+// Inputing toggle class for if error message is empty
+const isFieldValid = errorMessage === "";
+inputElement.classList.toggle("valid", isFieldValid);
+
+// Adding real time validation state and error output
+return {
+    isFieldValid,
+    valueMissing: inputElement.validity.valueMissing,
+    tooShort: inputElement.validity.tooShort,
+    patternMismatch: inputElement.validity.patternMismatch,
+    errorMessage
+};
+}
+// Adding real-time event listeners for all registration inputs
+const formInputs = [usernameInput, emailInput, passwordInput, confirmPasswordInput];
+
+formInputs.forEach((inputElement) => {
+    inputElement.addEventListener("input", () => {
+        validateField(inputElement);
+
+        // Confirm password confirmation
+        if (inputElement === passwordInput && confirmPasswordInput.value !== "") {
+            validateField(confirmPasswordInput);
+        }
+    })
+})
+
