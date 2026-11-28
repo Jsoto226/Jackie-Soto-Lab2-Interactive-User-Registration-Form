@@ -1,3 +1,22 @@
+const registrationForm = document.getElementById("registrationForm");
+const usernameInput = document.getElementById("username");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const confirmPasswordInput = document.getElementById("confirmPassword");
+
+const formStatus = document.createElement("p");
+formStatus.id = "formStatus";
+registrationForm.appendChild(formStatus);
+
+const savedUsername = localStorage.getItem("savedUsername");
+console.log("[Page Load] savedUsername from LocalStorage:", savedUsername);
+
+if (savedUsername) {
+    usernameInput.value = savedUsername;
+    usernameInput.classList.add("valid");
+    console.log("[Page Load] Pre-filled username field with:", savedUsername);
+}
+
 // Validating input using API to password match the function
 function validateField(inputElement) {
     let errorMessage = "";
