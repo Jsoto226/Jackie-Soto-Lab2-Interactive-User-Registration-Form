@@ -75,3 +75,18 @@ button[type="submit"] {
 button[type="submit"]:hover {
   background-color: #2980b9;
 }
+
+/* Adding Green border for succesful input */
+.form-group input.valid {
+    border-color: #27AE60;
+}
+
+/* Adding status message styling to confirm succesful submission */
+#formStatus {
+    margin-top: 14px;
+    font-size: 0.95em;
+    font-weight: bold;
+    color:#27ae60;
+    text-align: center;
+    min-height: 1.2em;
+}
