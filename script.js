@@ -42,13 +42,14 @@ const isFieldValid = errorMessage === "";
 inputElement.classList.toggle("valid", isFieldValid);
 
 // Adding real time validation state and error output
-return {
+console.log(`[Real-time validation] ${inputElement.id}:`, { 
     isFieldValid,
     valueMissing: inputElement.validity.valueMissing,
     tooShort: inputElement.validity.tooShort,
     patternMismatch: inputElement.validity.patternMismatch,
     errorMessage
-};
+});
+return isFieldValid;
 }
 // Adding real-time event listeners for all registration inputs
 const formInputs = [usernameInput, emailInput, passwordInput, confirmPasswordInput];
