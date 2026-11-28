@@ -65,3 +65,47 @@ formInputs.forEach((inputElement) => {
     })
 })
 
+// Implementing localstorage for website
+
+registrationForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    formStatus.textContent = "";
+    console.log("[submit event] Form submitted; running final validation check...");
+
+    let allFieldsValid = true;
+    let firstInvalidField = null;
+
+    formInputs.forEach((inputElement) => {
+        const valid = validateField(inputElement);
+        if (!valid) {
+            allFieldsValid = false;
+            if (!firstInvalidField) {
+                firstInvalidField = inputElement;
+            }
+        }
+    });
+
+    // Block completion and log warning
+    if (!allFieldsValid) {
+        console.warn("[submit blocked] Validation failed. First invalid field:", firstInvalidField?.id);
+        if (firstInvalidField) {
+            firstInvalidField.focus();
+        }
+        return;
+    }
+
+    const savedName = usernameInput.value.trim();
+    localStorage.setItem("savedUsername", savedName);
+    console.log("[localStorage setItem] Saved username:", savedName);
+
+    formStatus.textContent = `Registration successful! Welcome, ${savedName}.`;
+    registrationForm.reset();
+
+    formInputs.forEach((inputElement) => {
+        inputElement.classList.remove("valid");
+    });
+    usernameInput.value = savedName;
+    usernameInput.classList.add("valid");
+
+    console.log("[submit complete] Registration succeeded and username persisted.");
+}); 
